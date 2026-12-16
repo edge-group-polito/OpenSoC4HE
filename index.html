@@ -257,26 +257,73 @@
     }
     .dates li.is-workshop .d { color: var(--teal); }
     .dates .l { color: var(--fg); }
-    .dates li.is-extended { border-left: 5px solid #d62828; padding-left: 14px; }
-    .dates .old { text-decoration: line-through; color: var(--muted); font-weight: 400; margin-right: 8px; }
-    .dates .tag-ext {
+    .dates li.is-done .d, .dates li.is-done .l { color: var(--muted); }
+    .dates li.is-next {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--coral);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 6px 0;
+      box-shadow: 0 2px 8px rgba(15,68,67,0.08);
+    }
+    .dates .tag-done, .dates .tag-next {
       display: inline-block;
-      background: #d62828;
-      color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: .04em;
+      letter-spacing: .06em;
       text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 3px;
-      margin-left: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-left: 10px;
+      vertical-align: middle;
     }
-    .ext-bar {
-      border-left: 5px solid #d62828;
-      padding-left: 10px;
-      font-weight: 600;
+    .dates .tag-done { background: rgba(15,68,67,0.08); color: var(--teal-muted); }
+    .dates .tag-next { background: var(--coral); color: var(--white); }
+
+    /* Closed call for contributions */
+    .closed-banner {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--coral);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
     }
-    .ext-bar .old { text-decoration: line-through; color: var(--muted); font-weight: 400; }
+    .closed-banner p { margin: 0; }
+    .closed-tag, .btn-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .closed-tag { background: var(--coral); color: var(--white); margin-top: 3px; flex-shrink: 0; }
+    .btn-pill { background: rgba(255,255,255,0.25); color: var(--white); margin-left: 6px; }
+    .submit-box.is-closed { background: linear-gradient(135deg, var(--teal), #17605e); }
+    .submit-box.is-closed strong { color: var(--white); }
+    @media (max-width: 560px) { .closed-banner { flex-direction: column; gap: 8px; } }
+
+    /* Visual polish */
+    html { scroll-behavior: smooth; }
+    header {
+      background:
+        radial-gradient(circle at 85% 10%, rgba(174,212,194,0.18), transparent 45%),
+        radial-gradient(circle at 5% 100%, rgba(237,101,73,0.16), transparent 40%),
+        var(--teal);
+    }
+    .chip { background: rgba(255,255,255,0.07); transition: background .2s; }
+    .chip:hover { background: rgba(255,255,255,0.16); }
+    .btn { transition: transform .15s, background .15s, opacity .15s; }
+    .btn:hover, .btn-submit:hover { transform: translateY(-1px); }
+    .card { transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(16,69,68,0.16); }
+    section:nth-of-type(even) { background: rgba(174,212,194,0.12); }
+    h2 { font-size: 24px; }
 
     .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
 
@@ -316,8 +363,8 @@
       </div>
       <div><span class="meta">18 January 2027 · HiPEAC 2027 · Glasgow, Scotland</span></div>
       <div class="btns">
-        <a class="btn btn-primary" href="https://easychair.org/conferences/?conf=opensoc4he2027">Submit a paper on EasyChair</a>
-        <a class="btn btn-ghost" href="#submissions">Call for contributions</a>
+        <a class="btn btn-primary" href="#submissions">Call for contributions <span class="btn-pill">Closed</span></a>
+        <a class="btn btn-ghost" href="#dates">Important dates</a>
         <a class="btn btn-ghost" href="https://www.hipeac.net/2027/glasgow/">HiPEAC 2027 &rarr;</a>
       </div>
     </div>
@@ -415,7 +462,11 @@
   <section id="submissions">
     <div class="wrap">
       <h2>Call for contributions</h2>
-      <p>Contributors may choose one of three tracks:</p>
+      <div class="closed-banner" role="status">
+        <span class="closed-tag">Closed</span>
+        <p><strong>The call for contributions is now closed.</strong> The submission deadline (7 December 2026, AoE) has passed and EasyChair no longer accepts new submissions. Authors of accepted contributions: camera-ready versions are due on <strong>22 December 2026 (AoE)</strong>.</p>
+      </div>
+      <p>Contributors could choose one of three tracks:</p>
       <div class="cards-3">
         <div class="card">
           <h3>Full paper</h3>
@@ -432,26 +483,23 @@
       </div>
       <p style="margin-top:20px;">Accepted papers follow a <strong>double-blind</strong> peer-review process and, if accepted, are published open-access in the HiPEAC workshop proceedings by Schloss Dagstuhl, indexed in DBLP and Scopus. Talk-only and demo-only contributions are featured in the program without an accompanying paper.</p>
 
-      <div class="submit-box">
+      <div class="submit-box is-closed">
         <div class="submit-copy">
-          <h3>Ready to submit?</h3>
-          <p>All contributions go through EasyChair.</p>
-          <p class="ext-bar">Deadline extended: <span class="old">16 November 2026</span> 7 December 2026 (AoE).</p>
+          <h3>Submissions are closed</h3>
+          <p>Thank you to everyone who submitted. Accepted authors: please upload your camera-ready version via EasyChair by <strong>22 December 2026 (AoE)</strong>.</p>
         </div>
-        <a class="btn-submit" href="https://easychair.org/conferences/?conf=opensoc4he2027">Submit on EasyChair</a>
+        <a class="btn-submit" href="https://easychair.org/conferences/?conf=opensoc4he2027">Camera-ready on EasyChair</a>
       </div>
-
-      <p class="note">Author instructions and page limits will be announced here shortly. For a talk or demo without a paper, send us the title of your intended contribution at your earliest convenience.</p>
     </div>
   </section>
 
-  <section>
+  <section id="dates">
     <div class="wrap">
       <h2>Important dates</h2>
       <ul class="dates">
-        <li class="is-extended"><span class="d"><span class="old">23 November 2026</span><br>07 December 2026</span><span class="l">Submission deadline<span class="tag-ext">Postponed</span></span></li>
-        <li><span class="d">14 December 2026</span><span class="l">Notification of acceptance</span></li>
-        <li><span class="d">07 January 2027</span><span class="l">Camera-ready versions due</span></li>
+        <li class="is-done"><span class="d">07 December 2026</span><span class="l">Submission deadline<span class="tag-done">Closed</span></span></li>
+        <li class="is-done"><span class="d">14 December 2026</span><span class="l">Notification of acceptance<span class="tag-done">Done</span></span></li>
+        <li class="is-next"><span class="d">22 December 2026</span><span class="l">Camera-ready versions due<span class="tag-next">Next</span></span></li>
         <li class="is-workshop"><span class="d">18 January 2027</span><span class="l">Workshop day · Glasgow, Scotland</span></li>
       </ul>
       <p class="note">All deadlines are end-of-day, anywhere on Earth (AoE).</p>
